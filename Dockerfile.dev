@@ -1,0 +1,20 @@
+FROM node:24-alpine
+
+LABEL org.opencontainers.image.authors="Rohit Arabale"
+LABEL org.opencontainers.image.vendor="Rohit Arabale"
+LABEL org.opencontainers.image.title="AI Website Cloner Template Dev"
+LABEL org.opencontainers.image.description="Development image for Rohit Arabale's website clone template"
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm install
+
+# Source files are mounted as a volume at runtime for hot reload
+
+EXPOSE 3000
+
+ENV NODE_ENV=development
+ENV NEXT_TELEMETRY_DISABLED=1
+
+CMD ["npm", "run", "dev"]
